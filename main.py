@@ -14,6 +14,7 @@ ENTRY = (
 )
 
 assert len(ENTRY) <= 200, len(ENTRY)
+assert "\n" not in ENTRY  # one line only, no thread
 
 out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
 out.mkdir(parents=True, exist_ok=True)
